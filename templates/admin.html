@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="space-y-8">
+    
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 border border-slate-200 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Total Issued Block Records</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">1,284 Units</div>
+        </div>
+        <div class="bg-white p-5 border border-slate-200 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">AI Citation Requests Pipeline</div>
+            <div class="text-3xl font-extrabold text-purple-600 mt-2">94.2% Load Ratio</div>
+        </div>
+        <div class="bg-white p-5 border border-slate-200 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Bulk Queued Dispatches Available</div>
+            <div class="text-3xl font-extrabold text-blue-600 mt-2">12 Active Pipelines</div>
+        </div>
+        <div class="bg-white p-5 border border-slate-200 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">API Server Latency Index</div>
+            <div class="text-3xl font-extrabold text-emerald-500 mt-2">14 ms</div>
+        </div>
+        <div class="flex justify-between items-center mb-4">
+        <h1 class="text-2xl font-bold text-slate-900">System Dashboard Analytics</h1>
+        <a href="/admin/logout" class="text-xs font-bold text-red-500 hover:text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded transition">
+            🔒 Sever Connection (Logout)
+        </a>
+</div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 bg-white p-6 border border-slate-200 rounded-xl shadow-sm space-y-4">
+            <h2 class="text-base font-bold text-slate-800">Operational Log Dispatch Ledger History Tracking System Table</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-400 uppercase tracking-wider font-bold">
+                            <th class="py-3">Track token ID</th>
+                            <th class="py-3">Recipient Node Name</th>
+                            <th class="py-3">Title Event Target</th>
+                            <th class="py-3">Organization Label</th>
+                            <th class="py-3">Timestamp Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-600">
+                        {% for item in history %}
+                        <tr>
+                            <td class="py-3 font-mono text-slate-900 font-bold">{{ item.id }}</td>
+                            <td class="py-3 font-medium text-slate-800">{{ item.name }}</td>
+                            <td class="py-3">{{ item.title }}</td>
+                            <td class="py-3 text-slate-400">{{ item.org }}</td>
+                            <td class="py-3 font-mono">{{ item.date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 border border-slate-200 rounded-xl shadow-sm space-y-6">
+            <h2 class="text-base font-bold text-slate-800">Default Citation Text Models Configuration Base Engine Settings</h2>
+            
+            {% for key, val in citations.items() %}
+            <div class="space-y-1">
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide">Variant String Tone Framework Rule: {{ key }}</label>
+                <textarea rows="2" class="w-full border border-slate-200 rounded p-2 text-xs font-mono text-slate-600 focus:outline-emerald-500 bg-slate-50/50">{{ val }}</textarea>
+            </div>
+            {% endfor %}
+
+            <button class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-4 rounded transition">
+                Synchronize Default Application Citation Base Schema Models
+            </button>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

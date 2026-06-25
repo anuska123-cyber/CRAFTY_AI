@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Export Blueprint</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0mm;
+        }
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+        .cert-wrapper {
+            padding: 40px;
+        }
+        .cert-box {
+            width: 100%;
+            border: 15px solid #1e3a8a;
+            padding: 40px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 14px;
+            font-style: italic;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        .name {
+            font-size: 38px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 30px;
+        }
+        .citation {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+            margin: 20px auto;
+            width: 600px;
+        }
+        .footer-table {
+            width: 100%;
+            margin-top: 40px;
+            font-size: 12px;
+            text-align: left;
+        }
+        .signature-line {
+            border-top: 1px solid #cbd5e1;
+            padding-top: 5px;
+            display: inline-block;
+            width: 200px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cert-wrapper">
+        <div class="cert-box">
+            <div class="title">{{ title }}</div>
+            <div class="subtitle">This validation matrix asset explicitly authenticates that</div>
+            
+            <div class="name">{{ name }}</div>
+            
+            <div class="citation">{{ citation }}</div>
+            
+            <table class="footer-table">
+                <tr>
+                    <td width="60%">
+                        <strong>Authority Entity:</strong> {{ org }}<br>
+                        <strong>Timeline Stamp:</strong> {{ date }}
+                    </td>
+                    <td width="40%" style="text-align: right;">
+                        <div class="signature-line">
+                            <strong>{{ signature }}</strong>
+                        </div>
+                        <br>
+                        <span style="color: #94a3b8; font-size: 10px;">Unique Track ID: {{ cert_id }}</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

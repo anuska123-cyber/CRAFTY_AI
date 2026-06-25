@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+    
+    <form class="xl:col-span-5 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6" action="/api/export-pdf" method="POST">
+        <div>
+            <h2 class="text-xl font-bold text-slate-900">Certificate Generation Core Workspace</h2>
+            <p class="text-xs text-slate-400 mt-1">Active Pipeline Route Mode: <span class="uppercase font-bold text-emerald-500">{{ method }} entry</span></p>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Certificate Template Concept Classification Framework</label>
+            <select id="select-category-variant" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                <optgroup label="Micro-Learning & Course Completion">
+                    <option value="python">Python Basics Workshop Series</option>
+                    <option value="ai">AI Fundamentals Deep-Dive</option>
+                    <option value="cyber">Cyber Security Defense Camp</option>
+                </optgroup>
+                <optgroup label="Corporate & Employee Recognition">
+                    <option value="eom">Employee of the Month Track</option>
+                    <option value="leadership">Leadership Excellence Pillar Token</option>
+                </optgroup>
+                <optgroup label="Casual / Novelty / Social Media">
+                    <option value="coffee">Coffee Addiction Champion Badge</option>
+                    <option value="meme">Meme Master General</option>
+                    <option value="procrastinator">Professional Procrastinator Standard</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Recipient Name</label>
+                <input type="text" id="input-name" name="name" value="{{ request.args.get('name', '') }}" placeholder="E.g., Anuska Sharma" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-emerald-500" required>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Certificate Strategic Title</label>
+                <input type="text" id="input-title" name="title" value="{{ request.args.get('title', '') }}" placeholder="E.g., Coffee Addiction Champion" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-emerald-500" required>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Issuing Authority / Organization</label>
+                <input type="text" id="input-org" name="org" value="{{ request.args.get('org', '') }}" placeholder="E.g., DevCafé Labs Global" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-emerald-500" required>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Date of Issuance</label>
+                <input type="date" id="input-date" name="date" value="{{ request.args.get('date', '2026-06-24') }}" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-emerald-500" required>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Unique Track ID Token</label>
+                <input type="text" id="input-id" name="cert_id" value="{{ request.args.get('id', '') }}" class="w-full border border-slate-200 bg-slate-50 rounded-lg px-3 py-2 text-sm focus:outline-emerald-500" readonly>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Authorized Signatory Name Label</label>
+                <input type="text" id="input-signature" name="signature" value="Managing Director System Authority Core" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-emerald-500" required>
+            </div>
+        </div>
+
+        <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200/60">
+            <label class="block text-xs font-bold uppercase text-slate-500 tracking-wider">Citation Context Generator Configuration System Engine</label>
+            
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="loadTemplateCitation()" class="py-1.5 px-2 bg-white border rounded text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-100 transition">Template Default</button>
+                <button type="button" class="py-1.5 px-2 bg-white border rounded text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-100 transition">Custom Raw</button>
+                <button type="button" onclick="document.getElementById('ai-config-panel').classList.toggle('hidden')" class="py-1.5 px-2 bg-purple-50 border border-purple-200 rounded text-xs font-bold text-purple-700 shadow-sm hover:bg-purple-100 transition">✨ AI Generator Engine</button>
+            </div>
+
+            <div id="ai-config-panel" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                <div class="flex gap-2 items-center">
+                    <select id="select-tone" class="bg-white border rounded px-2 py-1 text-xs focus:outline-purple-500">
+                        <option>Professional</option>
+                        <option>Formal</option>
+                        <option>Funny</option>
+                        <option>Inspirational</option>
+                    </select>
+                    <button type="button" onclick="triggerAICitation()" class="flex-1 bg-purple-600 text-white text-xs py-1 px-3 rounded font-bold hover:bg-purple-700 transition">Compile Semantic Mapping</button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Active Output Description / Narrative Citation (Fully Editable)</label>
+                <textarea id="input-citation" name="citation" rows="4" class="w-full border border-slate-200 rounded-lg p-2.5 text-xs focus:outline-emerald-500" placeholder="Type or automatically generate your credential citation body here..."></textarea>
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Visual Theme Interface Layout Schema</label>
+            <select id="select-theme" name="theme" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500">
+                <option value="academic">Academic (Traditional Double Border Classic Frame)</option>
+                <option value="corporate">Corporate (Modern Deep Technical Geometric Stripe Top-Border)</option>
+                <option value="creative">Creative/Fun (Vibrant Neon Gradient Flow Contour Boundary Line)</option>
+                <option value="hackathon">Hackathon/Event (Dark-Mode Cyber Matrix Accent Glow Grid)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl shadow-md transition tracking-wide text-sm">
+            Export Rendered Presentation Pipeline Vector PDF Block Asset
+        </button>
+    </form>
+
+    <div class="xl:col-span-7 space-y-4">
+        <div class="flex justify-between items-center px-2">
+            <h3 class="text-sm font-bold uppercase tracking-widest text-slate-400">Real-Time Core Layout Vector Rendering Pipeline Preview Screen Canvas</h3>
+            <span class="flex h-2 w-2 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+        </div>
+
+        <div class="border border-slate-300 rounded-xl overflow-hidden shadow-inner p-4 bg-slate-200">
+            <div id="cert-preview-frame" class="cert-container theme-academic shadow-2xl rounded-sm">
+                
+                <div class="text-center">
+                    <div class="h-10 mx-auto opacity-40 mb-2 flex items-center justify-center text-xs font-mono border-2 border-dashed border-slate-400 max-w-[120px]">
+                        [ LOGO AREA ]
+                    </div>
+                    <h1 id="p-title" class="cert-title text-2xl md:text-3xl font-bold tracking-tight">CERTIFICATE OF ACHIEVEMENT</h1>
+                    <p class="text-xs uppercase tracking-widest mt-2 italic text-slate-500">This Document Explicitly Authenticates That</p>
+                </div>
+
+                <div class="text-center my-4">
+                    <h2 id="p-name" class="text-3xl md:text-4xl font-extrabold text-slate-900 border-b-2 border-slate-200 inline-block px-8 pb-1">Anuska Sharma</h2>
+                </div>
+
+                <div class="text-center max-w-xl mx-auto my-2">
+                    <p id="p-citation" class="text-xs md:text-sm text-slate-600 leading-relaxed italic">
+                        For keeping an unyielding commitment to performance delivery limits and standard structures.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 items-end mt-4 pt-6 border-t border-slate-100 text-xs">
+                    <div class="text-left">
+                        <span class="text-[10px] text-slate-400 uppercase block tracking-wider">Issuing Blueprint Entity</span>
+                        <strong id="p-org" class="text-slate-800">CRAFTY_AI Core Framework</strong>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-[10px] text-slate-400 uppercase block tracking-wider">Date Verified</span>
+                        <span id="p-date" class="font-mono text-slate-700">2026-06-24</span>
+                    </div>
+                    <div class="text-right">
+                        <span id="p-signature" class="signature-font block text-slate-800 border-b border-slate-300 pb-1">Authorized Signatory</span>
+                        <span class="text-[10px] text-slate-400 uppercase block tracking-wider mt-1">Unique Identifier Key Token ID: <span id="p-id" class="font-mono font-bold text-slate-700">CRT-84920</span></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

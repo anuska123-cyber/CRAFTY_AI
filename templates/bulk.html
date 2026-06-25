@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-slate-900">CSV Spreadsheet Data Processing Framework Bulk Generation Control Center</h1>
+        <p class="text-sm text-slate-500 mt-1">
+            Upload flat structure data sheets to dispatch mass programmatic recognition records to queuing processors instantly.
+        </p>
+    </div>
+
+    <hr class="border-slate-100 mb-6" />
+
+    <div class="space-y-6">
+        <div class="p-6 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/50 text-center">
+            <input type="file" id="csv-file-picker" accept=".csv" class="mx-auto block text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" />
+            <p class="text-xs text-slate-400 mt-3">Expected structural signature blueprint keys required matching exactly: <code class="bg-slate-100 px-1 py-0.5 rounded font-bold text-slate-600">Name</code>, <code class="bg-slate-100 px-1 py-0.5 rounded font-bold text-slate-600">Course</code></p>
+        </div>
+
+        <button type="button" onclick="submitBulkCsv()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow transition tracking-wide text-sm">
+            Execute Programmatic Bulk Extraction & Storage Run Queue Matrix Loop
+        </button>
+
+        <div id="bulk-success-render-view" class="hidden border border-emerald-200 rounded-xl p-4 bg-emerald-50/40 space-y-3">
+            <h3 class="text-sm font-bold text-emerald-800 flex items-center gap-2">
+                ✅ Batch Data Ingestion Stream Array Successfully Synced to Queue Execution
+            </h3>
+            <div id="bulk-render-list" class="space-y-2 max-h-48 overflow-y-auto pr-2">
+                </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

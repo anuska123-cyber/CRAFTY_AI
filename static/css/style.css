@@ -1,0 +1,83 @@
+/* Base Layout Theme Enhancements */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Space+Grotesk:wght@500;700&disabled');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+}
+
+/* --- Certificate Frame Theme Variations --- */
+.cert-container {
+    width: 100%;
+    aspect-ratio: 1.414 / 1; /* Match Standard A4 Aspect Ratio Dimensions */
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 1. Academic Theme */
+.theme-academic {
+    border: 16px double #1e3a8a;
+    background: radial-gradient(circle, #ffffff 70%, #f0f4f8 100%);
+    font-family: 'Playfair Display', serif;
+}
+.theme-academic .cert-title {
+    font-family: 'Cinzel', serif;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+/* 2. Corporate Theme */
+.theme-corporate {
+    border-top: 24px solid #0f172a;
+    border-bottom: 24px solid #0f172a;
+    border-left: 8px solid #3b82f6;
+    border-right: 8px solid #3b82f6;
+    background: #ffffff;
+}
+.theme-corporate .cert-title {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #0f172a;
+}
+
+/* 3. Creative / Fun Theme */
+.theme-creative {
+    border: 12px solid #ec4899;
+    border-image: linear-gradient(to right, #ec4899, #8b5cf6, #f43f5e) 1;
+    background: #fafafa;
+}
+.theme-creative .cert-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #8b5cf6;
+}
+
+/* 4. Hackathon / Event Theme */
+.theme-hackathon {
+    border: 6px solid #10b981;
+    background: #090d16;
+    color: #f3f4f6;
+}
+.theme-hackathon .cert-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #10b981;
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+}
+.theme-hackathon p, .theme-hackathon div {
+    color: #9ca3af;
+}
+.theme-hackathon strong, .theme-hackathon .highlight-text {
+    color: #ffffff;
+}
+
+/* Signature script style font integration mapping */
+.signature-font {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.25rem;
+}

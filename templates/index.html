@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto text-center py-12">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+        Intelligent Certificate Orchestration Platform
+    </h1>
+    <p class="text-lg text-slate-600 mb-12 max-w-2xl mx-auto">
+        Generate custom, enterprise-grade verified physical and digital recognition credentials utilizing context-aware generative layout configurations.
+    </p>
+
+    <h2 class="text-xs uppercase font-semibold text-slate-400 tracking-widest mb-6">Choose Generation Method</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <a href="/generator?method=manual" class="block p-6 bg-white rounded-xl shadow-sm border border-slate-200/80 hover:shadow-md hover:border-emerald-500 transition text-left group">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-4 group-hover:bg-emerald-500 group-hover:text-white transition">01</div>
+            <h3 class="font-bold text-lg mb-2 text-slate-800">Manual Entry</h3>
+            <p class="text-sm text-slate-500">Fine-tune individual dynamic parameters inside a workspace layout canvas framework with direct live rendering engine feedback loop feedback.</p>
+        </a>
+
+        <a href="/bulk" class="block p-6 bg-white rounded-xl shadow-sm border border-slate-200/80 hover:shadow-md hover:border-blue-500 transition text-left group">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold mb-4 group-hover:bg-blue-500 group-hover:text-white transition">02</div>
+            <h3 class="font-bold text-lg mb-2 text-slate-800">CSV Bulk Upload</h3>
+            <p class="text-sm text-slate-500">Streamline generation by loading relational table arrays to process vast programmatic stacks concurrently.</p>
+        </a>
+
+        <a href="/extraction" class="block p-6 bg-white rounded-xl shadow-sm border border-slate-200/80 hover:shadow-md hover:border-purple-500 transition text-left group">
+            <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold mb-4 group-hover:bg-purple-500 group-hover:text-white transition">03</div>
+            <h3 class="font-bold text-lg mb-2 text-slate-800">AI Smart Extraction</h3>
+            <p class="text-sm text-slate-500">Paste unformatted raw text emails or natural meeting logs and let our NLP layout mapping algorithm map fields automatically.</p>
+        </a>
+    </div>
+</div>
+{% endblock %}
